@@ -1,0 +1,41 @@
+// KEFbar target settings. The app's identity and signing are defined here, and only here.
+
+// MARK: Identity
+PRODUCT_BUNDLE_IDENTIFIER = com.timothefocone.kefbar
+PRODUCT_NAME = KEFbar
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+// MARK: Signing
+// Default: ad-hoc signing ("Sign to Run Locally"), which needs no developer account.
+// macOS ties the keyboard (event tap) permission to the code signature, and an ad-hoc signature
+// changes with every build, so that permission must be granted again after rebuilding.
+//
+// For distribution, fill in the team and switch the identity:
+//   DEVELOPMENT_TEAM = XXXXXXXXXX
+//   CODE_SIGN_IDENTITY = Developer ID Application
+// then archive, notarize (xcrun notarytool) and staple.
+DEVELOPMENT_TEAM =
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+
+// Hardened runtime on (required for notarization). No App Sandbox: the event tap and the
+// CoreAudio device list need an unsandboxed app. No entitlements are needed.
+ENABLE_HARDENED_RUNTIME = YES
+ENABLE_APP_SANDBOX = NO
+
+// MARK: Build
+INFOPLIST_FILE = KEFbar/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME =
+MACOSX_DEPLOYMENT_TARGET = 27.0
+SWIFT_VERSION = 6.0
+SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor
+SWIFT_APPROACHABLE_CONCURRENCY = YES
+SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES
+SWIFT_EMIT_LOC_STRINGS = YES
+ENABLE_USER_SCRIPT_SANDBOXING = YES
+DEAD_CODE_STRIPPING = YES
+COMBINE_HIDPI_IMAGES = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/../Frameworks

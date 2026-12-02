@@ -1,10 +1,30 @@
-<img src="assets/icon.png" width="96" height="96" alt="">
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="KEFbar icon">
+</p>
 
-# KEFbar
+<h1 align="center">KEFbar</h1>
 
-Control KEF wireless speakers from the Mac menu bar, and make the Mac's volume keys work with them.
+<p align="center">
+  Control KEF wireless speakers from the Mac menu bar,<br>
+  and make the Mac's volume keys work with them.
+</p>
 
-<img src="assets/panel.png" width="430" alt="The KEFbar panel under the menu bar: volume, inputs and power for a speaker named Living Room">
+<p align="center">
+  <img src="https://img.shields.io/badge/macOS-27%2B-000000?logo=apple&logoColor=white" alt="macOS 27 or later">
+  <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#setting-up">Setting up</a> ·
+  <a href="#development">Development</a>
+</p>
+
+<p align="center">
+  <img src="assets/panel.png" width="430" alt="The KEFbar panel under the menu bar: volume, inputs and power for a speaker named Living Room">
+</p>
 
 ## Why
 
@@ -13,7 +33,7 @@ output like that has no volume control, so the volume keys do nothing and every 
 opening the KEF Connect app on a phone. KEFbar puts the speaker's volume where the Mac's own volume
 normally is.
 
-## What it does
+## Features
 
 - **Volume, input and power** from a menu bar panel.
 - **Volume keys.** Pick the Mac audio output that feeds the speaker. While that output is selected,
@@ -25,17 +45,22 @@ normally is.
 - **Stays out of the way.** No Dock icon unless Settings is open, and an option to hide the menu
   bar icon when no speaker can be reached, for a laptop that leaves the house.
 
-<img src="assets/indicator.png" width="430" alt="The volume indicator shown when a volume key is pressed, with a lock at the limit">
-
-<img src="assets/settings.png" width="400" alt="The Settings window">
+<p align="center">
+  <img src="assets/indicator.png" width="430" alt="The volume indicator under the menu bar, with a lock at the end of the bar">
+  <br>
+  <sub>The indicator shown by the volume keys, here at the volume limit.</sub>
+</p>
 
 ## Requirements
 
 - macOS 27 or later.
 - A KEF speaker that is set up with the KEF Connect app, on the same network as the Mac.
-  It is developed and tested with an LS50 Wireless II. The LS60 Wireless, LSX II and LSX II LT use
-  the same network interface and should work, but nobody has tried them yet. The first-generation
-  LS50 Wireless and LSX use a different one and are not supported.
+
+| Speaker | Status |
+| --- | --- |
+| LS50 Wireless II | Developed and tested with it. |
+| LS60 Wireless, LSX II, LSX II LT | Same network interface, so they should work. Nobody has tried yet. |
+| LS50 Wireless and LSX (first generation) | Not supported: they use a different interface. |
 
 ## Install
 
@@ -61,14 +86,18 @@ Or open `KEFbar.xcodeproj` in Xcode and run the `KEFbar` scheme.
 
 To get back to Settings later, use the gear in the panel, or simply open KEFbar again.
 
-## Permissions
+<p align="center">
+  <img src="assets/settings.png" width="380" alt="The Settings window: volume limit, quick controls, Mac volume keys and app options">
+</p>
+
+### Permissions
 
 | Permission | Why |
 | --- | --- |
 | Local Network | The speaker is controlled over your network. Nothing is sent to the internet. |
 | Device Control and Data Access | macOS requires it for an app that intercepts keys. KEFbar only looks at the volume and mute keys, and only while the chosen output is selected. Without it everything else still works. |
 
-## Building and testing
+## Development
 
 The app is in `KEFbar/`. The logic lives in three Swift packages, each with its own tests:
 
@@ -85,9 +114,9 @@ swift test --package-path Packages/KEFbarCore
 ```
 
 The bundle identifier, version and signing are set in `Config/KEFbar.xcconfig`. The default is a
-build signed only for your own Mac. macOS ties the keyboard permission to the code signature, so with a local
-build you have to remove KEFbar from the list in System Settings and add it again after each
-rebuild; signing with your own team avoids that.
+build signed only for your own Mac. macOS ties the keyboard permission to the code signature, so
+with a local build you have to remove KEFbar from the list in System Settings and add it again
+after each rebuild; signing with your own team avoids that.
 
 ## Thanks
 
